@@ -1,0 +1,19 @@
+# Welcome to the florest-core wiki!
+
+##  What is Florest ?
+
+Flo(w)Rest is a workflow based REST API framework. Each request to the REST api (defined) triggers a workflow consisting of different nodes and the request data flows through each one of them in the way that they are connected to each other.
+
+We can define the following different types of nodes:-
+
+1. _Execution Node_ - To execute the business logic.
+2. _Decision Node_  - Based on some boolean condition (Yes/No) defined on the workflow data, this nodes decides on which node to forward the request, similar to what we get in flow-chart.
+3. _Fork Node_ - Forks multiple sub-workflows concurrently. The results of all sub-workflows must be merged/joined together using Join Node. So, If Fork node exists, then there should be a join node. Fork node shouldn't exists without a corresponding join node and vice versa. It's like open/close bracket, fork node as open bracket and join node as close bracket.   
+4. _Join Node_ - As explained above, Join node is used for joining/merging the results of multiple sub-workflows forked by it's corresponding fork node.
+
+
+
+
+
+
+
