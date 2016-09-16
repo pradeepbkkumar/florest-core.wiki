@@ -1,5 +1,3 @@
-# Welcome to the florest-core wiki!
-
 ##  What is Florest ?
 
 Flo(w)Rest is a workflow based REST API framework. Each request to the REST api (defined) triggers a workflow consisting of different nodes and the request data flows through each one of them in the way that they are connected to each other.
