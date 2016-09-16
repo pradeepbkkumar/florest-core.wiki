@@ -1,4 +1,4 @@
 # Table of Contents
 
-* [Introduction](wiki/Introduction) 
-* [Workflow](wiki/workflow)
+* [[Introduction|Introduction]] 
+* [[Workflow|Workflow]]
