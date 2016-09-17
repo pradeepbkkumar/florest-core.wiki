@@ -51,5 +51,13 @@ The data is passed from one node to the other with each node modifying the state
 
 # Registering the WorkFlow
 
+After creating the workflow, the workflow must be registered with the service by calling the [RegisterAPI](../blob/master/src/core/service/service_register.go#L14). In the example this is done in the [main](../blob/master/src/examples/main.go#L27) file. 
 
+Along with registering workflow, we can register
+
+1. Application Configuration - Registering the application specific config variable. In the example this is done in [registerConfig()](../blob/master/src/examples/main.go#L35) in main file.
+2. Application HTTP Errors. It's a `Map<APP ERROR CODE>HTTP ERROR CODE`. HTTP Error code will be returned to the user.
+3. Resource bucket mapping. It's a `MAP<RESOURCE> A/B ExperimentNAME`. Refer A/B Testing page to know more about the A/B Testing.
+4. App Specific Initialization - Along with the `florest` initialization, if there is a requirement to initialize few more resources ( like DB, Cache, etc ) before the service boots up, it can be done through a function registered via [RegisterCustomAPIInitFunction](../blob/master/src/core/service/service_register.go#L33)
+5. Environment Specific Configuration - To define different application configuration in different environment. Default configuration is defined in [conf.json](../blob/master/config/florest-core/conf.json). User has to identify the configuration which may differ in different environments (like in QA, Perf, Prod) and define "System Environment" key for each of them and map Config key to "System Environment" key and register the map via  [RegisterConfigEnvUpdateMap](../blob/master/src/core/service/service_register.go#L37). So, at runtime, if "System Environment" key is defined for a config, florest service will use it otherwise it uses default value defined in `conf.json`
 
