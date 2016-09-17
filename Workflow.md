@@ -116,3 +116,5 @@ In florest, URL routing to an appropriate workflow and response creation is itse
      }
    }
    ```
+
+The service workflow is defined in [init_manager.go](../blob/master/src/core/service/init_manager.go) with URL `/ServiceName/v1`. `ServiceName` is read from the [AppName](../blob/master/config/florest-core/conf.json#L2) field in `conf.json`.
