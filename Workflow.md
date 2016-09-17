@@ -61,3 +61,34 @@ Along with registering workflow, we can register
 4. App Specific Initialization - Along with the `florest` initialization, if there is a requirement to initialize few more resources ( like DB, Cache, etc ) before the service boots up, it can be done through a function registered via [RegisterCustomAPIInitFunction](../blob/master/src/core/service/service_register.go#L33)
 5. Environment Specific Configuration - To define different application configuration in different environment. Default configuration is defined in [conf.json](../blob/master/config/florest-core/conf.json). User has to identify the configuration which may differ in different environments (like in QA, Perf, Prod) and define "System Environment" key for each of them and map Config key to "System Environment" key and register the map via  [RegisterConfigEnvUpdateMap](../blob/master/src/core/service/service_register.go#L37). So, at runtime, if "System Environment" key is defined for a config, florest service will use it otherwise it uses default value defined in `conf.json`
 
+# Request lifeline in workflow
+
+For now florest can only be used as a REST API based workflow. When we start florest, it starts a webserver which listens on `http://<somehost>:<someport>`. A request hitting the server passes through the following steps at a very high level:-
+
+1. Incoming `http.request` sets the header `Content-Type: application/json`  as for now only understands JSON request body. 
+2. `http.request` is converted to Workflow Data
+4. Then as per the route definition workflow data is routed to the appropriate workflow (which we call it as application workflow) based on `resource`, `bucketId` and the `path`. This is explained in the next section _Workflow Execution Algorithm_
+5. The last node of the application workflow should set the output in [workflowData.IOData.#RESULT](../blob/master/src/core/common/orchestrator/workflow_data.go#L7), using which, the HTTP JSON response is created as explained in service workflow doc.
+
+# Workflow Execution Algorithm
+
+```
+Begin execution from the start node id
+    Get the Node Instance from the nodes map
+    Check the type of node
+   	 If node type is Execution Node
+   		 Execute the business logic. Set the next node
+   	 If node type is Decision Node
+   		 Execute the decision. Based on TRUE or FALSE set the next node
+   	 If node type is Fork Node
+   		 Execute the business logic for this node
+   		 Set up the buffered channel, to store the results of each forked workflow
+   		 Start concurrent execution of all the next nodes and pass the buffered channel.    
+                 Execute till the corresponding join node is reached.
+   		 Get the workflow data (results) for the concurrent execution paths from the buffered channel.
+		Set the next node as the join node and pass the results
+      	 If node type is Join Node
+   		 Get the list of the workflow data and merge into single workflow data. Set the next node
+    Continue execution to the next node
+    Stop execution when the last node is reached
+```
