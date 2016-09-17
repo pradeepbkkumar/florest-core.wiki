@@ -1,5 +1,3 @@
-# A/B Testing
-
 `florest` supports A/B Testing. 
 
 A/B testing (also known as split testing or bucket testing) is a method of comparing two or more versions of a webpage or app against each other to determine which one performs better. A/B testing is essentially an experiment where two or more variants of a page are shown to users at random, and statistical analysis is used to detemine which variation performs better for a given conversion goal.
