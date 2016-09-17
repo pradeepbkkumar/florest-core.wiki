@@ -92,3 +92,27 @@ Begin execution from the start node id
     Continue execution to the next node
     Stop execution when the last node is reached
 ```
+
+# Service Workflow
+
+In florest, URL routing to an appropriate workflow and response creation is itself a workflow. We call it as service workflow. It has the following execution nodes.
+
+1. _URL Interpreter Node_ : Parses the request URL, extracts the resource, version string, action and path params and set it to workflow data
+2. _Business Logic Executor Node_ : Extracts the `A/B bucketID` (if given) from the request and route the request-workflow data to the appropriate workflow, get its result and set it in [workflowData.IOData.#RESPONSE_DATA](../blob/master/src/core/common/orchestrator/workflow_data.go#L7)
+3. _Response Header Writer Node_ : Set the response headers as defined in [ResponseHeaderFields](../blob/master/src/common/config/application_config.go#L31) and the `Content-Type` as `application/JSON`. Only JSON Request and response body is supported.
+4. _HTTP Response Creator Node_ : Creates the JSON response following the below structure.
+   
+   ```json
+   {
+      "status": {
+         "httpStatusCode": "<HTTP_STATUS_CODE>",
+         "success": "<true/false>",
+         "errors": "<null/[{errorCode:<ErrorCode>, errorMessage:<ErrorMessage>}]>"
+      },
+     "data": "workflowData.IOData.#RESPONSE_DATA",
+     "_metaData": {
+        "urlParams": {},
+        "apiMetaData": {}
+     }
+   }
+   ```
