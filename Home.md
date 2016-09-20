@@ -2,5 +2,7 @@
 
 * [[Introduction|1. Introduction]] 
 * [[Workflow|2. Workflow]]
-* [[A B Test|3. A B Test]]
-* [[Worker Pool|4. Worker Pool]]
+* [[Components|3. Components]]
+* [[A B Test|4. A B Test]]
+* [[Logger|5. Logger]]
+* [[Worker Pool|6. Worker Pool]]
