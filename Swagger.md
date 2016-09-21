@@ -11,29 +11,36 @@ go get [github.com/yvasiyarov/swagger](github.com/yvasiyarov/swagger)
 
 Once done, verify it as below
 
-`user@machine:~$ swagger --help`
+```
+user@machine:~$ swagger --help
+Usage of swagger:
+  -apiPackage="": The package that implements the API controllers, relative to $GOPATH/src
+  -controllerClass="": Speed up parsing by specifying which receiver objects have the controller methods
+  -format="go": Output format type for the generated files: go|swagger|asciidoc|markdown|confluence
+  -ignore="^$": Ignore packages that satisfy this match
+  -mainApiFile="": The file that contains the general API annotations, relative to $GOPATH/src
+  -output="": Output (path) for the generated file(s)
+```
 
 **How to use swagger in florest?**
 
 1) Create an empty swagger.go file in your directory e.g florest/src/<mydir>/swagger.go
 2) Declare the base path and version of api
 
-`// @APIVersion 1.0.0`
-
-`// @basePath /<my-repo-name>/<api-version>`
-
-`package examples`
+```
+// @APIVersion 1.0.0
+// @basePath /<my-repo-name>/<api-version>
+package examples
+```
 
 Note: This must be above your package name
 
 3) Example of simple get endpoint
 
-`// @Title list`
-
-`// @Description get hello`
-
-`// @Accept  json`
-
-`// @Router /hello [get]`
-
-`func list() {}`
+```
+// @Title list
+// @Description get hello
+// @Accept  json
+// @Router /hello [get]
+func list() {}
+```
