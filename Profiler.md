@@ -7,7 +7,7 @@ Generally, we profile the following by increasing the rate of function/api calls
 * IO
 * Time duration of a code snippet.
 
-CPU, Memory, IO and other system stats are already provided by the [[monitoring component|7.-Monitor]]
+CPU, Memory, IO and other system stats are already provided by the [[monitoring component|Monitor]]
 
 So, Profiler in `florest` is a simple utility used to measure the time duration for executing a code snippet running under it. It also publishes that time duration to the monitoring agent. 
 
