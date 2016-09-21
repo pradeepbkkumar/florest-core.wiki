@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [[Introduction|1. Introduction]] 
+* [[Introduction|Introduction]] 
 * [[Workflow|2. Workflow]]
 * [[Components|3. Components]]
 * [[A B Test|4. A B Test]]
