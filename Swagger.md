@@ -74,3 +74,33 @@ func add() {}
 Note: "AddParam" structure used as body should be defined somewhere in the package
 
 6) Sample swagger.go implementation can be seen in :[swagger.go](https://github.com/jabong/florest-core/blob/master/src/examples/helloworld/swagger.go)
+
+7) After creating the swagger.go file as mentioned above, run make command as below
+```
+floRest$ make deploy SWAGGER=<relative-path-to-swagger.go- package>
+e.g make deploy SWAGGER=examples/hello
+building swagger support
+2015/12/01 14:04:23 Start parsing
+2015/12/01 14:04:24 Finish parsing
+2015/12/01 14:04:24 Wrote hello/index.json
+2015/12/01 14:04:24 Swagger UI files generated
+```
+
+8) Now run the application from <my-repo-name>/bin
+```
+e.g 
+florest/bin$ ./floRest
+APPLICATION BEGIN
+2015/12/01 14:08:45 Web server Initialization begin
+Application Config Created
+No of Cpu Core to be Used = 4
+```
+
+9) Access your swagger at 
+```
+http://<hostName>:<port>/swagger/<api-version>/<route-name>/apidocs.json
+e.g http://localhost:8080/swagger/v1/hello/apidocs.json
+```
+**Limitations:**
+1) Interface type is not supported for Parameters
+2) Currently response object structure is not shown
