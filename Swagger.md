@@ -12,3 +12,28 @@ go get [github.com/yvasiyarov/swagger](github.com/yvasiyarov/swagger)
 Once done, verify it as below
 
 `user@machine:~$ swagger --help`
+
+**How to use swagger in florest?**
+
+1) Create an empty swagger.go file in your directory e.g florest/src/<mydir>/swagger.go
+2) Declare the base path and version of api
+
+`// @APIVersion 1.0.0`
+
+`// @basePath /<my-repo-name>/<api-version>`
+
+`package examples`
+
+Note: This must be above your package name
+
+3) Example of simple get endpoint
+
+`// @Title list`
+
+`// @Description get hello`
+
+`// @Accept  json`
+
+`// @Router /hello [get]`
+
+`func list() {}`
