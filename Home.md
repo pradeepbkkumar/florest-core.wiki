@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [[Introduction|Introduction]] 
-* [[Workflow|2. Workflow]]
+* [[Workflow|Workflow]]
 * [[Components|Components]]
 * [[A B Test|4. A B Test]]
 * [[Logger|5. Logger]]
