@@ -5,7 +5,7 @@
 * [[Components|Components]]
  * [[A B Test|A B Test]]
  * [[Logger|Logger]]
- * [[Monitor|Montitor]]
+ * [[Monitor|Monitor]]
  * [[Profiler|Profiler]]
  * [[Worker Pool|Worker Pool]]
  * [[HTTP Utilities|HTTP Utilities]]
