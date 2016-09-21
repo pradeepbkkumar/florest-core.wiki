@@ -65,9 +65,9 @@ func getSkuDetails() {}
 // @Title add
 // @Description add sku
 // @Accept  json
-// @Param   BodyParam              body    AddParam     true        "body"
-// @Param   X-Jabong-Sessionid     header  string       true        "ssn"
-// @Param   X-Jabong-Token         header  string       true        "token"
+// @Param   BodyParam      body    AddParam     true        "body"
+// @Param   SESSION_ID     header  string       true        "ssn"
+// @Param   TOKEN_ID       header  string       true        "token"
 // @Router /hello [post]
 func add() {}
 ```
@@ -102,5 +102,7 @@ http://<hostName>:<port>/swagger/<api-version>/<route-name>/apidocs.json
 e.g http://localhost:8080/swagger/v1/hello/apidocs.json
 ```
 **Limitations:**
+
 1) Interface type is not supported for Parameters
+
 2) Currently response object structure is not shown
