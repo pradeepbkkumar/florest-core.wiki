@@ -44,3 +44,18 @@ Note: This must be above your package name
 // @Router /hello [get]
 func list() {}
 ```
+Note: Empty function name is mandatory and title name must match the function name given in comment
+
+4) Example of get endpoint with some parameters
+```
+// @Title getSkuDetails
+// @Description get sku
+// @Accept  json
+// @Param   Limit                  query   string    true        "limit"
+// @Param   Offset                 query   string    true        "offset"
+// @Param   Sku                    path    string    true        "sku to be listed"
+// @Param   X-Jabong-Sessionid     header  string    true        "ssn"
+// @Param   X-Jabong-Token         header  string    true        "token"
+// @Router /hello/listSku [get]
+func getSkuDetails() {}
+```
