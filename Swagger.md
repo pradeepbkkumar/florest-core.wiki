@@ -59,3 +59,18 @@ Note: Empty function name is mandatory and title name must match the function na
 // @Router /hello/listSku [get]
 func getSkuDetails() {}
 ```
+
+5) Example of post endpoint with body parameter
+```
+// @Title add
+// @Description add sku
+// @Accept  json
+// @Param   BodyParam              body    AddParam     true        "body"
+// @Param   X-Jabong-Sessionid     header  string       true        "ssn"
+// @Param   X-Jabong-Token         header  string       true        "token"
+// @Router /hello [post]
+func add() {}
+```
+Note: "AddParam" structure used as body should be defined somewhere in the package
+
+6) Sample swagger.go implementation can be seen in :[swagger.go](https://github.com/jabong/florest-core/blob/master/src/examples/helloworld/swagger.go)
