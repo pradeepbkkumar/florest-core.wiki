@@ -9,6 +9,6 @@ The goal of Swagger is to define a standard, language-agnostic interface to REST
 
 go get [github.com/yvasiyarov/swagger](github.com/yvasiyarov/swagger)
 
-once done, verify it as below
+Once done, verify it as below
 
-`jabong@jabongl725:~$ swagger --help`
+`user@machine:~$ swagger --help`
