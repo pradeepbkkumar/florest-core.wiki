@@ -5,4 +5,4 @@
 * [[Components|Components]]
 * [[A B Test|A B Test]]
 * [[Logger|Logger]]
-* [[Worker Pool|6. Worker Pool]]
+* [[Worker Pool|Worker Pool]]
