@@ -15,7 +15,7 @@ import "github.com/jabong/florest-core/src/common/config"
 
 ...
 
-c := config.GlobalAppConfig.ApplicationConfig.(* ExampleAppConfig)
+c := config.GlobalAppConfig.ApplicationConfig.(*ExampleAppConfig)
 ```
 
 ## Dynamic Config
