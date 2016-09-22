@@ -8,6 +8,16 @@ To have application specific configuration `florest` provides an [ApplicationCon
 2. Create a struct to load the application specific configuration from JSON as shown [here](../blob/master/src/examples/config/example_app_config.go)
 3. Register the application specific configuration at the very start of the main function by calling [RegisterConfig](../blob/master/src/core/service/service_register.go#L18). For example check the [example](../blob/master/src/examples/main.go#L19) app.
 
+The configuration can then be accessed by as shown below:-
+
+```go
+import "github.com/jabong/florest-core/src/common/config"
+
+...
+
+c := config.GlobalAppConfig.ApplicationConfig.(* ExampleAppConfig)
+```
+
 ## Dynamic Config
 
 Many times it is needed to change the configuration value without stopping the application, so to support this feature `florest` provides a dynamic config which internally uses cache package and updates the configuration when there is a change. 
