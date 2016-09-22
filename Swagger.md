@@ -1,11 +1,9 @@
-Swagger doc
-
-**Why swagger?**
+## Why swagger?
 
 The goal of Swagger is to define a standard, language-agnostic interface to REST APIs which allows both humans and computers to discover and understand the capabilities of the service without access to source code, documentation, or through network traffic inspection. When properly defined via Swagger, a consumer can understand and interact with the remote service with a minimal amount of implementation logic. Similar to what interfaces have done for lower-level programming, Swagger removes the guesswork in calling the service.
 [Reference](https://github.com/swagger-api/swagger-ui#whats-swagger)
 
-**Dependency:**
+## Dependency
 
 ```go
 go get github.com/yvasiyarov/swagger
@@ -24,88 +22,86 @@ Usage of swagger:
   -output="": Output (path) for the generated file(s)
 ```
 
-**How to use swagger in florest?**
+## How to use swagger in florest?
 
-1) Create an empty swagger.go file in your directory e.g `florest/src/<mydir>/swagger.go`
+1. Create an empty `swagger.go` file in your directory e.g `florest/src/<mydir>/swagger.go`
+2. Declare the base path and version of api
+   
+   ```
+   // @APIVersion 1.0.0
+   // @basePath /<my-repo-name>/<api-version>
+   package examples
+   ```
+  **NOTE** -  This must be above your package name
 
-2) Declare the base path and version of api
+3. Example of simple get endpoint
+   
+   ```
+   // @Title list
+   // @Description get hello
+   // @Accept  json
+   // @Router /hello [get]
+   func list() {}
+  ```
+  **NOTE** - Empty function name is mandatory and title name must match the function name given in comment
 
-```
-// @APIVersion 1.0.0
-// @basePath /<my-repo-name>/<api-version>
-package examples
-```
+4. Example of get endpoint with some parameters
 
-Note: This must be above your package name
+   ```
+   // @Title getSkuDetails
+   // @Description get sku
+   // @Accept  json
+   // @Param   Limit                  query   string    true        "limit"
+   // @Param   Offset                 query   string    true        "offset"
+   // @Param   Sku                    path    string    true        "sku to be listed"
+   // @Param   SESSION_ID             header  string    true        "ssn"
+   // @Param   TOKEN_ID               header  string    true        "token"
+   // @Router /hello/listSku [get]
+   func getSkuDetails() {}
+   ```
 
-3) Example of simple get endpoint
+5. Example of post endpoint with body parameter
 
-```
-// @Title list
-// @Description get hello
-// @Accept  json
-// @Router /hello [get]
-func list() {}
-```
-Note: Empty function name is mandatory and title name must match the function name given in comment
+   ```go
+   // @Title add
+   // @Description add sku
+   // @Accept  json
+   // @Param   BodyParam      body    AddParam     true        "body"
+   // @Param   SESSION_ID     header  string       true        "ssn"
+   // @Param   TOKEN_ID       header  string       true        "token"
+   // @Router /hello [post]
+   func add() {}
+  ```
+  **NOTE** `AddParam` structure used as body should be defined somewhere in the package
 
-4) Example of get endpoint with some parameters
-```
-// @Title getSkuDetails
-// @Description get sku
-// @Accept  json
-// @Param   Limit                  query   string    true        "limit"
-// @Param   Offset                 query   string    true        "offset"
-// @Param   Sku                    path    string    true        "sku to be listed"
-// @Param   SESSION_ID             header  string    true        "ssn"
-// @Param   TOKEN_ID               header  string    true        "token"
-// @Router /hello/listSku [get]
-func getSkuDetails() {}
-```
+6. Sample swagger implementation can be seen in :[swagger.go](../blob/master/src/examples/helloworld/swagger.go)
+7. After creating the swagger.go file as mentioned above, run make command as below
 
-5) Example of post endpoint with body parameter
-```
-// @Title add
-// @Description add sku
-// @Accept  json
-// @Param   BodyParam      body    AddParam     true        "body"
-// @Param   SESSION_ID     header  string       true        "ssn"
-// @Param   TOKEN_ID       header  string       true        "token"
-// @Router /hello [post]
-func add() {}
-```
-Note: "AddParam" structure used as body should be defined somewhere in the package
+   ```bash
+   make deploy SWAGGER=examples/hello # make deploy SWAGGER=<relative-path-to-swagger.go- package>
+   building swagger support
+   2015/12/01 14:04:23 Start parsing
+   2015/12/01 14:04:24 Finish parsing
+   2015/12/01 14:04:24 Wrote hello/index.json
+   2015/12/01 14:04:24 Swagger UI files generated
+   ```
 
-6) Sample swagger.go implementation can be seen in :[swagger.go](https://github.com/jabong/florest-core/blob/master/src/examples/helloworld/swagger.go)
+8. Now run the application from `<my-repo-name>/bin`
+   
+   ```
+   florest/bin$ ./floRest
+   APPLICATION BEGIN
+   2015/12/01 14:08:45 Web server Initialization begin
+   Application Config Created
+   No of Cpu Core to be Used = 4
+   ```
 
-7) After creating the swagger.go file as mentioned above, run make command as below
-```
-floRest$ make deploy SWAGGER=<relative-path-to-swagger.go- package>
-e.g make deploy SWAGGER=examples/hello
-building swagger support
-2015/12/01 14:04:23 Start parsing
-2015/12/01 14:04:24 Finish parsing
-2015/12/01 14:04:24 Wrote hello/index.json
-2015/12/01 14:04:24 Swagger UI files generated
-```
+9. Access your swagger at 
+   
+   ```
+   http://localhost:8080/swagger/v1/hello/apidocs.json # http://<hostName>:<port>/swagger/<api-version>/<route-name>/apidocs.json
+   ```
+## Limitations
 
-8) Now run the application from <my-repo-name>/bin
-```
-e.g 
-florest/bin$ ./floRest
-APPLICATION BEGIN
-2015/12/01 14:08:45 Web server Initialization begin
-Application Config Created
-No of Cpu Core to be Used = 4
-```
-
-9) Access your swagger at 
-```
-http://<hostName>:<port>/swagger/<api-version>/<route-name>/apidocs.json
-e.g http://localhost:8080/swagger/v1/hello/apidocs.json
-```
-**Limitations:**
-
-1) Interface type is not supported for Parameters
-
-2) Currently response object structure is not shown
+1. Interface type is not supported for Parameters
+2. Currently response object structure is not shown
