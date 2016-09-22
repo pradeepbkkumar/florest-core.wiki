@@ -2,6 +2,7 @@
 
 * [[Introduction|Introduction]] 
 * [[Workflow|Workflow]]
+* [[Configuration|Configuration]]
 * [[Components|Components]]
  * [[A B Test|A B Test]]
  * [[Logger|Logger]]
