@@ -26,7 +26,7 @@ Usage of swagger:
 
 **How to use swagger in florest?**
 
-1) Create an empty swagger.go file in your directory e.g florest/src/<mydir>/swagger.go
+1) Create an empty swagger.go file in your directory e.g `florest/src/<mydir>/swagger.go`
 
 2) Declare the base path and version of api
 
