@@ -25,6 +25,7 @@ Usage of swagger:
 **How to use swagger in florest?**
 
 1) Create an empty swagger.go file in your directory e.g florest/src/<mydir>/swagger.go
+
 2) Declare the base path and version of api
 
 ```
@@ -54,8 +55,8 @@ Note: Empty function name is mandatory and title name must match the function na
 // @Param   Limit                  query   string    true        "limit"
 // @Param   Offset                 query   string    true        "offset"
 // @Param   Sku                    path    string    true        "sku to be listed"
-// @Param   X-Jabong-Sessionid     header  string    true        "ssn"
-// @Param   X-Jabong-Token         header  string    true        "token"
+// @Param   SESSION_ID             header  string    true        "ssn"
+// @Param   TOKEN_ID               header  string    true        "token"
 // @Router /hello/listSku [get]
 func getSkuDetails() {}
 ```
