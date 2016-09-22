@@ -7,7 +7,9 @@ The goal of Swagger is to define a standard, language-agnostic interface to REST
 
 **Dependency:**
 
-go get [github.com/yvasiyarov/swagger](github.com/yvasiyarov/swagger)
+```go
+go get github.com/yvasiyarov/swagger
+```
 
 Once done, verify it as below
 
