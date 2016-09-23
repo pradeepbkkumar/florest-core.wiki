@@ -27,7 +27,7 @@ Each component should have the following
 
 * _ComponentInterface:_ Methods which is generic to all component impls should be defined in this interface. It should take the ComponentConfig as input and initialise it. It should always return ComponentError in case of any error in any methods. For example refer [SDBInterface](../blob/master/src/components/sqldb/sdb_interface.go) for SQL DB example.
 
-* _ComponentImpl:_ All component impls should implement the ComponentInterface. [Example](https://github.com/jabong/florest-core/blob/master/src/components/sqldb/mysql_db_impl.go) For example refer [mysqlDriver](../blob/master/src/components/sqldb/mysql_db_impl.go) for the MySQL.
+* _ComponentImpl:_ All component impls should implement the ComponentInterface. For example refer [mysqlImpl](../blob/master/src/components/sqldb/mysql_db_impl.go) for the MySQL.
 
 * _ComponentManager:_ It’s like a factory which takes the ComponentConfig as input and based on the type from the config, creates new ComponentImpl, initializes it and returns it to the client. Client should always call the ComponentManager to get the ComponentImpl. Please note, the ComponentImpl returned by the manager is not singleton, every time it creates a new instance and returns it. Refer [sqldb_manager](../blob/master/src/components/sqldb/sqldb_manager.go) for SQL DB example
 
