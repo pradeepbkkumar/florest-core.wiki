@@ -9,11 +9,11 @@ We can define the following different types of nodes:-
 3. _Fork Node_ - Forks multiple sub-workflows concurrently. The results of all sub-workflows must be merged/joined together using Join Node. So, If Fork node exists, then there should be a join node. Fork node shouldn't exists without a corresponding join node and vice versa. It's like open/close bracket, fork node as open bracket and join node as close bracket.   
 4. _Join Node_ - As explained above, Join node is used for joining/merging the results of multiple sub-workflows forked by it's corresponding fork node. Joining logic should be implemented by clients.
 
-The below diagram summarizes the nodes behavior explained above:-
+The below diagram summarizes the nodes behavior explained above.
 
 [[images/WorkflowNodes.png]]
 
-At a very high level the `florest` works like below:-
+At a very high level, the `florest` works like below:-
 
 [[images/Workflow.png]]
 
