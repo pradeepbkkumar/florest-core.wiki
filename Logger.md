@@ -1,4 +1,4 @@
-`florest` comes with a logger component to log application logs. It has the following characteristics:-
+`florest` comes with a logger component to log application logs. It has the following characteristics.
 
 * Supports 5 log levels - `Debug`, `Info`, `Trace`, `Warning` & `Error`.
 * Provides a stack trace for all the error logs
@@ -7,11 +7,11 @@
 
 ## Structure
 
-The logger design is looks like below:-
+The logger design looks like below
 
 [[images/Logger.png]]
 
-Logger can be configured to log either asynchronously or synchronously. By default it logs synchronously. However asynchronous logger is more performant than the sync logger. It is having a pluggable design in which the writer (by default it writes to file) and the formatter (by default it uses a standard json formatter) can be plugged in.
+Logger can be configured to log either asynchronously or synchronously. By default it logs synchronously. However asynchronous logger is more performant than the sync logger. It has a pluggable design in which the writer (by default it writes to file) and the formatter (by default it uses a standard json formatter) can be plugged in.
 
 ## Configuration
 
@@ -29,7 +29,7 @@ Like the most standard loggers it has 5 log levels:-
 * `Warning`
 * `Error`
 
-The above log level maps to an integer value as shown [here](../blob/master/src/common/logger/logger_constants.go). In [logger.json](../blob/master/config/logger/logger.json) this is specified in `LogLevel` field. If we want to have the log level as `Info` for the application. Then `LogLevel` should be set to value `2`. The `LogLevel` can also be specified while building a florest app by executing the below command:-
+The above log level maps to an integer value as shown [here](../blob/master/src/common/logger/logger_constants.go). In [logger.json](../blob/master/config/logger/logger.json) this is specified in `LogLevel` field. To set the log level as `Info` for the application. Then `LogLevel` should be set to value `2`. The `LogLevel` can also be specified when building the florest app by executing the below command:-
 
 ```bash
 make deploy LOGLEVEL=2
