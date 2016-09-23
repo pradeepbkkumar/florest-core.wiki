@@ -23,8 +23,8 @@ where,
   * `version string` - It is used for API versioning and is generally of the form `v1`, `v2`, etc
   * `resource` - It is used to define the REST resource. In this example `hello`.
   * `action`  - It denotes HTTP verbs like `GET`, `POST`, `PUT`, etc
-  * `bucket` - It denotes the bucket to which this request belongs. Generally this is useful for A/B testing.
-  * `path` - URL path following the resource. It supports named parameters in the form `/buckets/{bucketId}/keys/{keyId}` , where `bucketId` and `keyId` are named parameters. Refer [version_manager_test.go](../blob/master/src/core/common/versionmanager/version_manager_test.go) for its usage and examples.
+  * `bucket` - Optional. It denotes the bucket to which this request belongs. Generally this is useful for A/B testing.
+  * `path` - Optional. URL path following the resource. It supports named parameters in the form `/buckets/{bucketId}/keys/{keyId}` , where `bucketId` and `keyId` are named parameters. Refer [version_manager_test.go](../blob/master/src/core/common/versionmanager/version_manager_test.go) for its usage and examples.
 
 # Workflow Definition
 
