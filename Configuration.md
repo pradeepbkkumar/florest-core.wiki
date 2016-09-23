@@ -4,7 +4,7 @@ All the configurations are passed to the application via a JSON configuration fi
 
 To have application specific configuration `florest` provides an [ApplicationConfig](../blob/master/src/common/config/application_config.go#L21). To use this:-
 
-1. Add the application specific config under [ApplicationConfig](../blob/master/config/florest-core/conf.json#L28) node in the JSON configuration file. Let's say we want to have an application specific configuration as [here](https://github.com/jabong/florest-core)
+1. Add the application specific config under [ApplicationConfig](../blob/master/config/florest-core/conf.json#L28) node in the JSON configuration file. Let's say we want to have an application specific configuration as [here](https://github.com/jabong/florest-core/blob/master/README.md#example-config)
 2. Create a struct to load the application specific configuration from JSON as shown [here](../blob/master/src/examples/config/example_app_config.go)
 3. Register the application specific configuration at the very start of the main function by calling [RegisterConfig](../blob/master/src/core/service/service_register.go#L18). For example check the [example](../blob/master/src/examples/main.go#L19) app.
 
