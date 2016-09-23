@@ -1,6 +1,6 @@
 # How to define a Rest API ?
 
-API is implemented as a workflow. Workflow is the sequence of the nodes connected to each other through which the workflow data passes from initiation to completion.
+API is implemented as a workflow. Workflow is sequence of nodes connected to each other, through which the workflow data passes from initiation to completion.
 
 Each api will have the following.
 
