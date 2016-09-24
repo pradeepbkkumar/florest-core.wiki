@@ -4,7 +4,7 @@
 * [[Workflow|Workflow]]
 * [[Configuration|Configuration]]
 * [[Components|Components]]
-* Features
+* [[Features|Features]]
  * [[A/B Test|A/B Test]]
  * [[Logger|Logger]]
  * [[Monitor|Monitor]]
