@@ -4,7 +4,7 @@ Currently florest provides MongoDB, SQL and Cache components with one default im
 
 1. [hellomongo](../blob/master/src/examples/hellomongo) -  A simple app which connects to mongo and performs `Insert`, `Update`, `Find`, `FindAll` & `Remove`. Refer [mongoNode](../blob/master/src/examples/hellomongo/hello_mongo.go) for the code.
 2. [hellomysql](../blob/master/src/examples/hellomysql) - A simple app which connects to mysql and performs create table, insert, select & drop table operation. Refer [mysqlNode](../blob/master/src/examples/hellomysql/hello_mysql.go) for the code.
-3. [helloredis](../blob/master/src/examples/helloredis) - A simple app which connects to redis and performs get & set on redis. Refer [mysqlNode](../blob/master/src/examples/helloredis/hello_redis.go) for the code.
+3. [helloredis](../blob/master/src/examples/helloredis) - A simple app which connects to redis and performs get & set on redis. Refer [redisNode](../blob/master/src/examples/helloredis/hello_redis.go) for the code.
 4. [hellorediscluster](../blob/master/src/examples/hellorediscluster) - A simple app which connects to redis cluster and performs get & set on redis cluster. Refer [redisClusterNode](blob/master/src/examples/hellorediscluster/hello_redis_cluster.go) for the code.
 
 Refer the [example config](https://github.com/jabong/florest-core#example-config) needed to run the above `hello*` examples.
