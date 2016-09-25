@@ -26,7 +26,9 @@
   `DisplayMsg` for the `Hello` instance can be created as a worker task as shown below:-
 
    ```go
-   task := workerpool.Task{hello, "DisplayMsg", "Florest"}
+   b := make([]interface{}, 1)
+   b[0] = "Florest"
+   task := workerpool.Task{hello, "DisplayMsg", b}
    ```
 4. _Task Submission_ - The task can then be submitted to workerpool for executing in the background as shown below:-
 
