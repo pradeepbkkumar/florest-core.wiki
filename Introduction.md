@@ -4,7 +4,7 @@ Flo(w)Rest is a workflow based REST API framework. Each request to the REST api 
 
 Other than the workflow florest has the following features built in:-
 
- * [A/B Test](A-B-Test)
+ * [[A/B Test|A-B-Test]]
  * [Dynamic Config](https://github.com/jabong/florest-core/wiki/Configuration#dynamic-config)
  * [[Logger|Logger]]
  * [[Monitor|Monitor]]
@@ -30,7 +30,6 @@ At a very high level, the `florest` works like below:-
 [[images/Workflow.png]]
 
 Each of the components in the above diagram is explained further in the subsequent pages.
-
 
 
 
