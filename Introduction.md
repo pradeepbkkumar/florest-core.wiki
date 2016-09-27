@@ -2,6 +2,18 @@
 
 Flo(w)Rest is a workflow based REST API framework. Each request to the REST api (defined) triggers a workflow consisting of different nodes and the request data flows through each one of them in the way that they are connected to each other.
 
+Other than the workflow florest has the following features built in:-
+
+ * [A/B Test](A-B-Test)
+ * [Dynamic Config](https://github.com/jabong/florest-core/wiki/Configuration#dynamic-config)
+ * [[Logger|Logger]]
+ * [[Monitor|Monitor]]
+ * [[Profiler|Profiler]]
+ * [[Database & Cache Adapters|Components]]
+ * [[Worker Pool|Worker-Pool]]
+ * [[HTTP Utilities e.g connection pool|HTTP-Utilities]]
+ * [[Swagger|Swagger]] 
+
 We can define the following different types of nodes:-
 
 1. _Execution Node_ - To execute the business logic.
@@ -18,7 +30,6 @@ At a very high level, the `florest` works like below:-
 [[images/Workflow.png]]
 
 Each of the components in the above diagram is explained further in the subsequent pages.
-
 
 
 
