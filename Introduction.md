@@ -20,7 +20,7 @@ At a very high level, the `florest` works like below:-
 Other than the workflow florest has the following features built in:-
 
  * [[A/B Test|A-B-Test]]
- * [Dynamic Config](https://github.com/jabong/florest-core/wiki/Configuration#dynamic-config)
+ * [[Dynamic Config|Configuration#dynamic-config]]
  * [[Logger|Logger]]
  * [[Monitor|Monitor]]
  * [[Profiler|Profiler]]
@@ -28,4 +28,3 @@ Other than the workflow florest has the following features built in:-
  * [[Worker Pool|Worker-Pool]]
  * [[HTTP Utilities e.g connection pool|HTTP-Utilities]]
  * [[Swagger|Swagger]] 
-
