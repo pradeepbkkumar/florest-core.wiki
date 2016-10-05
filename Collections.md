@@ -57,15 +57,15 @@ Hashmap implements a structure that can map keys to values. Internally uses go's
 
 ```go
 import "github.com/jabong/florest-core/src/common/collections/maps/hashmap"
-
 map := hashmap.New()
 ```
 ##### Then call the methods defined in `Map` interface. 
 
 ```go
 map.Put("SomeKey", "SomeValue")
-
 map.Get("SomeKey")
+map.Clear()
+map.IsEmpty()
 ```
 
 
