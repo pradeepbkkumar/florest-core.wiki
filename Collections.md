@@ -329,3 +329,24 @@ for iterator.HasNext() {
 ```
 ##### Examples
 Refer [treeset testcases](../blob/master/src/common/collections/sets/sortedset/treeset/treeset_test.go) for it's usage and examples
+
+### Comparators
+
+Comparator is used for comparing the elements of the collection. All sorted collections (TreeMap, TreeSet, etc.,) should have a comparator, that implements `Comparator` interface with the below methods. This comparator is necessary during the initalization of the sorted collection.
+
+```go
+type Comparator interface {
+	// Compare compares the elements and returns
+	// 0 if they are equal
+	// -1 if a < b
+	// 1 if a > b
+	Compare(a, b interface{}) int
+}
+```
+
+Comparators for all builtin types are included in [collections/utils](../blob/master/src/common/collections/utils/comparator_utils.go) package.
+
+
+
+
+
