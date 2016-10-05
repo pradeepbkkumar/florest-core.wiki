@@ -90,7 +90,7 @@ map.Get("SomeKey")
 map.Clear()
 map.IsEmpty()
 ```
-LinkedHashMap is iterable. To iterate over all the entries of the map,
+##### LinkedHashMap is iterable. To iterate over all the entries of the map,
 
 ```go
 iterator := map.Iterator()
