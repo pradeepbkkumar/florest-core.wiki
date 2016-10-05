@@ -5,12 +5,21 @@ Collections are either ordered or unordered. All ordered collections provide sta
 All Collections implements the `Collection` interface with the below methods
 
 ```go
+// Collection is base interface that all data structures implement.
 type Collection interface {
-    IsEmpty() bool
-    Size() int
-    Clear()
-    Values() []interface{}
-    Contains(keys ...interface{}) bool
+	// IsEmpty returns true if the collection does not contain any elements
+	IsEmpty() bool
+	// Size returns number of elements in the collection.
+	Size() int
+	// Clear removes all elements from the collection.
+	Clear()
+	// Values returns all values either in
+	// random order or
+	// insertion order if the collection is iterable or
+	// Sorted order if the collection is comparable
+	Values() []interface{}
+	// Returns true if the given keys are found in the collection
+	Contains(keys ...interface{}) bool
 }
 ```
 
@@ -40,12 +49,23 @@ Lists and Queues are already implemented in `go`. Refer the above table for it's
 All Maps implements the `Map` interface with the below methods
 
 ```go
+// Map interface that all maps implement
 type Map interface {
-      	   Collection
-    Put(key interface{}, value interface{})
-    Get(key interface{}) (value interface{}, found bool)
-    Remove(key interface{})
-    Keys() []interface{}
+	// Put inserts an element into the map.
+	Put(key interface{}, value interface{})
+	// Get searches the element in the map by key and returns its value or nil if key doesn't exists.
+	// Second return parameter is true if key was found, otherwise false.
+	Get(key interface{}) (value interface{}, found bool)
+	// Remove removes the element from the map by key.
+	Remove(key interface{})
+	// Keys returns all keys of the map
+	// random order or
+	// insertion order if the map is iterable or
+	// Sorted order if the map is comparable
+	Keys() []interface{}
+
+	// extends Collection interface
+	collections.Collection
 }
 ```
 
@@ -124,8 +144,13 @@ type SortedMap interface {
 ##### To create a new instance
 
 ```go
-import "github.com/jabong/florest-core/src/common/collections/maps/sortedmap/treemap"
-map := linkedhashmap.New()
+import (
+   "github.com/jabong/florest-core/src/common/collections/maps/sortedmap/treemap"
+   "github.com/jabong/florest-core/src/common/collections/utils"
+)
+// Let's say, the elements inserted into this map is `String`, then we should use `StringComparator`
+// Please refer `Comparator` section for more details.
+map := treemap.New(utils.GetStringComparator())
 ```
 ##### Then call the methods defined in `Map` interface. 
 
@@ -134,8 +159,10 @@ map.Put("SomeKey", "SomeValue")
 map.Get("SomeKey")
 map.Clear()
 map.IsEmpty()
+map.First()
+map.Last()
 ```
-##### LinkedHashMap is iterable. To iterate over all the entries of the map,
+##### TreeMap is ordered and sorted. To iterate over all the entries of the map,
 
 ```go
 iterator := map.Iterator()
@@ -146,7 +173,7 @@ for iterator.HasNext() {
 }
 ```
 ##### Examples
-Refer [linked hashmap testcases](../blob/master/src/common/collections/maps/linkedhashmap/linkedhashmap_test.go) for it's usage and examples
+Refer [treemap testcases](../blob/master/src/common/collections/maps/sortedmap/treemap/treemap_test.go) for it's usage and examples
 
 
 
