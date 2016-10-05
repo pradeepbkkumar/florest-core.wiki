@@ -4,6 +4,7 @@ Collections are either ordered or unordered. All ordered collections provide sta
 
 All Collections implements the `Collection` interface with the below methods
 
+```go
 type Collection interface {
     IsEmpty() bool
     Size() int
@@ -11,6 +12,7 @@ type Collection interface {
     Values() []interface{}
     Contains(keys ...interface{}) bool
 }
+```
 
 Collection                | 	Ordered | 	Sorted | 	Thread Safe | 	Implementation
 ------------------------- | ------- | ------ | ----------- | ---------------------------------------------------
