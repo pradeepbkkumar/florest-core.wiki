@@ -375,3 +375,14 @@ import "github.com/jabong/florest-core/src/common/collections/sets/sortedset/tre
 treeset.New(&ItemNameComparator{})
 ```
 
+### Comparable
+Defines the elements in the collection are comparable. To be implemented by all sortable collections.
+
+```go
+type Comparable interface {
+	// GetComparator returns the comparator associated with the collection
+	GetComparator() *Comparator
+}
+```
+
+As you have noticed, both `SortedMap` and `SortedSet` interfaces extends `Comparable` interface
