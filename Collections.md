@@ -344,9 +344,28 @@ type Comparator interface {
 }
 ```
 
-Comparators for all builtin types are included in [collections/utils](../blob/master/src/common/collections/utils/comparator_utils.go) package.
+Comparators for all built-in types are included in [collections/utils](../blob/master/src/common/collections/utils/comparator_utils.go) package.
 
+####  User-defined Comparator
 
+User-defined comparators can be built using the built-in type comparators. For Eg, consider a struct
 
+```go
+type item struct {
+  Name string
+}
+```
+
+Now, to create a treeset of items sorted using item name, we need to create a ItemNameComparator implementing the above `Comparator` interface like below.
+
+```go
+type ItemNameComparator struct {
+  	func (comparator *ItemNameComparator) Compare(a, b interface{}) int {
+     aItem := a.(Item)
+     bItem := b.(Item)
+     return utils.GetStringComparator().Compare(aItem.Name, bItem.Name)
+  }
+}
+ 
 
 
