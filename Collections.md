@@ -33,3 +33,4 @@ Stack                     | 	Yes	     | No	     | No	          | Implemented in 
 
 
 ### Lists and Queues
+Lists and Queues are already implemented in `go`. Refer the above table for it's equivalent implementation in `go`
