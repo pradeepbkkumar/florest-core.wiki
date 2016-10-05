@@ -1,6 +1,8 @@
 Collections Package in Florest provides the implementation of the most commonly used data structures that's missing in go. 
 
-Collections are either ordered or unordered. All ordered collections provide stateful iterators, they are iterable.  Similarly, collections are either sorted or unsorted. All sorted collections are comparable. A valid comparator must be provided to sorted collections, when initializing. 
+Collections are either ordered or unordered. All ordered collections provide stateful iterators, they are iterable.  Similarly, collections are either sorted or unsorted. All sorted collections are comparable. A valid comparator must be provided to sorted collections, when initializing. Iterators and comparators are described in detail below. 
+
+All Collections implements the **Collection** interface with the below methods
 
 Collection                | 	Ordered | 	Sorted | 	Thread Safe | 	Implementation
 ------------------------- | ------- | ------ | ----------- | ---------------------------------------------------
