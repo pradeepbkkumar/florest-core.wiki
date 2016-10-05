@@ -68,8 +68,7 @@ map.Clear()
 map.IsEmpty()
 ```
 ##### Examples
-Refer hashmap testcases for it's usage and examples
-
+Refer [hashmap testcases](../blob/master/src/common/collections/maps/hashmap/hashmap_test.go) for it's usage and examples
 
 
 
