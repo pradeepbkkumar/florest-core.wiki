@@ -162,7 +162,7 @@ map.IsEmpty()
 map.First()
 map.Last()
 ```
-##### TreeMap is ordered and sorted. Below code iterate over all entries in map `in-order`
+##### TreeMap is ordered and sorted. Below code iterates over all entries in map `in-order`
 
 ```go
 iterator := map.Iterator()
@@ -175,5 +175,35 @@ for iterator.HasNext() {
 ##### Examples
 Refer [treemap testcases](../blob/master/src/common/collections/maps/sortedmap/treemap/treemap_test.go) for it's usage and examples
 
+#### ConcurrentHashMap
 
+ConcurrentHashMap implements a structure that can map keys to values, supporting concurrent access to all keys. Elements are unordered in the map and it's is thread safe.
 
+ConcurrentHashMap implements ConcurrentMap interface with the below methods
+
+```go
+type ConcurrentMap interface {
+	// PutIfAbsent inserts an entry into the map, if the key doesn't exists
+	PutIfAbsent(key interface{}, value interface{})
+
+	// extends Map Interface
+	maps.Map
+}
+```
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/maps/concurrentmap/concurrenthashmap"
+map := concurrenthashmap.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+map.Put("SomeKey", "SomeValue")
+map.PutIfAbsent("SK", "SV")
+map.Get("SomeKey")
+map.Clear()
+map.IsEmpty()
+```
+##### Examples
+Refer [concurrent hashmap testcases](../blob/master/src/common/collections/maps/concurrentmap/concurrenthashmap/concurrenthashmap_test.go) for it's usage and examples
