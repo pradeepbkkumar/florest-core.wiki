@@ -328,4 +328,4 @@ for iterator.HasNext() {
 }
 ```
 ##### Examples
-Refer [treeset testcases](../blob/master/src/common/collections/maps/sortedset/treeset/treeset_test.go) for it's usage and examples
+Refer [treeset testcases](../blob/master/src/common/collections/sets/sortedset/treeset/treeset_test.go) for it's usage and examples
