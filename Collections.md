@@ -67,6 +67,10 @@ map.Get("SomeKey")
 map.Clear()
 map.IsEmpty()
 ```
+##### Examples
+Refer hashmap testcases for it's usage and examples
+
+
 
 
 
