@@ -10,11 +10,3 @@ Circular Linked List	      | Yes	     | No     | 	No          | 	Implemented in 
 HashSet	                   | No	      | No     | 	No          | 	Implemented in florest. Internally uses golang's map
 LinkedHashSet	             | Yes	     | No     | 	No          | 	Implemented in florest using linked list and hash set
 TreeSet	                   | Yes	     | Yes    | 	No	          | Implemented in florest using Red Black Tree data structure
-HashMap	                   | No	No	No	Implemented in florest. Internally uses golang's map
-ConcurrentHashMap         | 	No	No	Yes	Implemented in florest. Internally uses golang's map and RWMutex
-LinkedHashMap	             | Yes	No	No	Implemented in florest using linked list and hash map
-TreeMap	                   | Yes	Yes	No	Implemented in florest using Red Black Tree data structure
-FIFO Queue (Non-Blocking)	 | Yes	No	Yes	Implemented in golang. Use go's buffered and non-blocking channel
-Priority Queue	            | Yes	Yes	Yes	Implemented in golang. Refer - https://golang.org/pkg/container/heap/
-Linked Blocking Queue     | 	Yes	No	Yes	Implemented in golang. Use go's buffered channel
-Stack                     | 	Yes	No	No	Implemented in florest using linked list
