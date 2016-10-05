@@ -356,7 +356,7 @@ type item struct {
 }
 ```
 
-Now, to create a treeset of items sorted using item name, we need to create a ItemNameComparator implementing the above `Comparator` interface like below.
+Now, to create a treeset/treemap of items sorted using item name, we need to create a ItemNameComparator implementing the above `Comparator` interface like below.
 
 ```go
 type ItemNameComparator struct {
@@ -368,4 +368,10 @@ type ItemNameComparator struct {
 }
 ```
 
+Now, treeset/treemap can be initialized with the ItemNameComparator as follows.
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/sets/sortedset/treeset"
+treeset.New(&ItemNameComparator{})
+```
 
