@@ -384,7 +384,7 @@ type Comparable interface {
 	GetComparator() *Comparator
 }
 ```
-As you have noticed, both [SortedMap](#treemap) and [SortedSet](#treeset) interfaces extends `Comparable` interface
+As you would have noticed, both [SortedMap](#treemap) and [SortedSet](#treeset) interfaces extends `Comparable` interface
 
 ### Iterable
 Defines the elements in the collection are iterable. To be implemented by all ordered collections.
@@ -395,7 +395,7 @@ type Iterable interface {
 	Iterator() *Iterator
 }
 ```
-As you have noticed, [LinkedHashSet](#linkedhashset), [LinkedHashMap](#linkedhashmap), [TreeMap](#treemap) and [TreeSet](#treeset) implements `Iterable` interface
+As you would have noticed, [LinkedHashSet](#linkedhashset), [LinkedHashMap](#linkedhashmap), [TreeMap](#treemap) and [TreeSet](#treeset) implements `Iterable` interface
 
 ### Iterator
 Iterator is stateful iterator for ordered collections.
