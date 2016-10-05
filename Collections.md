@@ -1,6 +1,6 @@
 Collections Package in Florest provides the implementation of the most commonly used data structures that's missing in go. 
 
-Collections are either ordered or unordered. All ordered collections provide stateful iterators, they are [iterable](#iterable).  Similarly, collections are either sorted or unsorted. All sorted collections are [comparable](#comparable). A valid comparator must be provided to sorted collections, when initializing. [Iterators](#iterator) and [comparators](#comparator) are described in detail below. 
+Collections are either ordered or unordered. All ordered collections provide stateful iterators, they are [iterable](#iterable).  Similarly, collections are either sorted or unsorted. All sorted collections are [comparable](#comparable). A valid comparator must be provided to sorted collections, when initializing. [Iterators](#iterator) and [comparators](#comparators) are described in detail below. 
 
 All Collections implements the `Collection` interface with the below methods
 
@@ -71,7 +71,7 @@ type Map interface {
 
 #### HashMap
 
-Hashmap implements a structure that can map keys to values. Internally uses go's map. Elements are unordered and the structure is not thread safe. Refer https://en.wikipedia.org/wiki/Hash_table
+Hashmap implements a structure that can map keys to values. Internally uses go's map. Elements are unordered and the structure is not thread safe. Refer [Hashtable](https://en.wikipedia.org/wiki/Hash_table)
 
 ##### To create a new instance
 
@@ -110,7 +110,7 @@ map.Get("SomeKey")
 map.Clear()
 map.IsEmpty()
 ```
-##### LinkedHashMap is iterable. To iterate over all the entries of the map,
+##### LinkedHashMap is [iterable](#iterable). To iterate over all the entries of the map,
 
 ```go
 iterator := map.Iterator()
@@ -124,7 +124,7 @@ for iterator.HasNext() {
 Refer [linked hashmap testcases](../blob/master/src/common/collections/maps/linkedhashmap/linkedhashmap_test.go) for it's usage and examples
 
 #### TreeMap
-TreeMap is a Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at the map creation time. It is not thread safe.
+TreeMap is a Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a [Comparator](#comparators) provided at the map creation time. It is not thread safe.
 
 TreeMap implements SortedMap with the below methods
 
@@ -149,7 +149,7 @@ import (
    "github.com/jabong/florest-core/src/common/collections/utils"
 )
 // Let's say, the elements inserted into this map is `String`, then we should use `StringComparator`
-// Please refer `Comparator` section for more details.
+// Please refer [Comparator](#comparators) section for more details.
 map := treemap.New(utils.GetStringComparator())
 ```
 ##### Then call the methods defined in `Map` interface. 
@@ -177,7 +177,7 @@ Refer [treemap testcases](../blob/master/src/common/collections/maps/sortedmap/t
 
 #### ConcurrentHashMap
 
-ConcurrentHashMap implements a structure that can map keys to values, supporting concurrent access to all keys. It holds the elements in go's native map and uses RWMutex to guard concurrent access to them. Elements are not ordered and not sorted.
+ConcurrentHashMap implements a structure that can map keys to values, supporting concurrent access to all keys. It holds the elements in go's native map and uses `sync.RWMutex` to guard concurrent access to them. Elements are not ordered and not sorted.
 
 ConcurrentHashMap implements ConcurrentMap interface with the below methods
 
@@ -265,7 +265,7 @@ set.Remove("Element1")
 set.Clear()
 set.IsEmpty()
 ```
-##### LinkedHashSet is iterable. To iterate over all the elements of the set,
+##### LinkedHashSet is [iterable](#iterable). To iterate over all the elements of the set,
 
 ```go
 iterator := set.Iterator()
@@ -280,7 +280,7 @@ Refer [linkedhashset testcases](../blob/master/src/common/collections/sets/linke
 
 #### TreeSet
 
-TreeSet is a NavigableSet implementation based on a TreeMap. The elements are ordered using their natural ordering, or by a Comparator provided at the treeset creation time. It's not thread safe.
+TreeSet is a NavigableSet implementation based on a [TreeMap](#treemap). The elements are ordered using their natural ordering, or by a Comparator provided at the treeset creation time. It's not thread safe.
 
 TreeSet implements SortedSet with the below methods
 
@@ -304,7 +304,7 @@ import (
    "github.com/jabong/florest-core/src/common/collections/utils"
 )
 // Let's say, the elements inserted into this set is `String`, then we should use `StringComparator`
-// Please refer `Comparator` section for more details.
+// Please refer [Comparator](#compaarators) section for more details.
 set := treeset.New(utils.GetStringComparator())
 ```
 ##### Then call the methods defined in `Set` interface. 
