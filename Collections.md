@@ -34,3 +34,17 @@ Stack                     | 	Yes	     | No	     | No	          | Implemented in 
 
 ### Lists and Queues
 Lists and Queues are already implemented in `go`. Refer the above table for it's equivalent implementation in `go`
+
+### Maps
+
+All Maps implements the `Map` interface with the below methods
+
+```go
+type Map interface {
+      	   Collection
+    Put(key interface{}, value interface{})
+    Get(key interface{}) (value interface{}, found bool)
+    Remove(key interface{})
+    Keys() []interface{}
+}
+```
