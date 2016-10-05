@@ -207,3 +207,40 @@ map.IsEmpty()
 ```
 ##### Examples
 Refer [concurrent hashmap testcases](../blob/master/src/common/collections/maps/concurrentmap/concurrenthashmap/concurrenthashmap_test.go) for it's usage and examples
+
+### Sets
+
+Set is a collection of distinct objects. All Sets implements the `Set` interface with the below methods
+
+```go
+type Set interface {
+	// Add adds one or more items to the set.
+	Add(items ...interface{})
+	// Remove removes one or more items from the set.
+	Remove(items ...interface{})
+
+	// extends Collection interface
+	collections.Collection
+}
+```
+
+#### HashSet
+
+HashSet internally uses go's `map` <element, emptyStruct{}>
+
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/sets/hashset"
+set := hashset.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+set.Add("Element1", "Element2")
+set.Remove("Element1")
+set.Clear()
+set.IsEmpty()
+```
+##### Examples
+Refer [hashset testcases](../blob/master/src/common/collections/sets/hashset/hashset_test.go) for it's usage and examples
