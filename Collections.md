@@ -103,6 +103,50 @@ for iterator.HasNext() {
 ##### Examples
 Refer [linked hashmap testcases](../blob/master/src/common/collections/maps/linkedhashmap/linkedhashmap_test.go) for it's usage and examples
 
+#### TreeMap
+TreeMap is a Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at the map creation time. It is not thread safe.
+
+TreeMap implements SortedMap with the below methods
+
+```go
+type SortedMap interface {
+	// First returns the first(min) entry in the map
+	First() *collections.Entry
+	// Last returns the last(max) entry in the map
+	Last() *collections.Entry
+	// extends Map, Iterable and Comparable interfaces
+	maps.Map
+	collections.Iterable
+	collections.Comparable
+}
+```
+
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/maps/sortedmap/treemap"
+map := linkedhashmap.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+map.Put("SomeKey", "SomeValue")
+map.Get("SomeKey")
+map.Clear()
+map.IsEmpty()
+```
+##### LinkedHashMap is iterable. To iterate over all the entries of the map,
+
+```go
+iterator := map.Iterator()
+for iterator.HasNext() {
+   entry := iterator.Next()
+   key := entry.GetKey()
+   value := entry.GetValue()
+}
+```
+##### Examples
+Refer [linked hashmap testcases](../blob/master/src/common/collections/maps/linkedhashmap/linkedhashmap_test.go) for it's usage and examples
 
 
 
