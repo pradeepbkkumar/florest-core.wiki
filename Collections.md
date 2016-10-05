@@ -70,6 +70,39 @@ map.IsEmpty()
 ##### Examples
 Refer [hashmap testcases](../blob/master/src/common/collections/maps/hashmap/hashmap_test.go) for it's usage and examples
 
+#### LinkedHashMap
+
+Hash table and linked list implementation of the Map interface, with predictable iteration order. This implementation differs from HashMap in that it maintains a doubly-linked list running through all of its entries. This linked list defines the iteration ordering, which is normally the order in which keys were inserted into the map (insertion-order).
+
+Note that insertion order is not affected if a key is re-inserted into the map and it's not thread safe.
+
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/maps/linkedhashmap"
+map := linkedhashmap.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+map.Put("SomeKey", "SomeValue")
+map.Get("SomeKey")
+map.Clear()
+map.IsEmpty()
+```
+LinkedHashMap is iterable. To iterate over all the entries of the map,
+
+```go
+iterator := map.Iterator()
+for iterator.HasNext() {
+   entry := iterator.Next()
+   key := entry.GetKey()
+   value := entry.GetValue()
+}
+```
+##### Examples
+Refer [linked hashmap testcases](../blob/master/src/common/collections/maps/linkedhashmap/linkedhashmap_test.go) for it's usage and examples
+
 
 
 
