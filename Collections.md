@@ -48,3 +48,8 @@ type Map interface {
     Keys() []interface{}
 }
 ```
+
+#### HashMap
+
+Hashmap implements a structure that can map keys to values. Internally uses go's map. Elements are unordered and the structure is not thread safe. Refer https://en.wikipedia.org/wiki/Hash_table
+
