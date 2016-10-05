@@ -19,6 +19,7 @@ At a very high level, the `florest` works like below:-
 
 Other than the workflow florest has the following features built in:-
 
+ * [[Collections|Collections]]
  * [[A/B Test|A-B-Test]]
  * [[Dynamic Config|Configuration#dynamic-config]]
  * [[Logger|Logger]]
