@@ -5,6 +5,7 @@
 * [[Configuration|Configuration]]
 * [[Components|Components]]
 * [[Features|Features]]
+ * [[Collections|Collections]]
  * [[A/B Test|A/B Test]]
  * [[Logger|Logger]]
  * [[Monitor|Monitor]]
