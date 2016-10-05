@@ -244,3 +244,36 @@ set.IsEmpty()
 ```
 ##### Examples
 Refer [hashset testcases](../blob/master/src/common/collections/sets/hashset/hashset_test.go) for it's usage and examples
+
+#### LinkedHashSet
+
+Hash table and linked list implementation of the Set interface, with predictable iteration order. This implementation differs from HashSet in that it maintains a doubly-linked list running through all of its entries. This linked list defines the iteration ordering, which is the order in which elements were inserted into the set (insertion-order).
+
+Note that insertion order is not affected if an element is re-inserted into the set and it's not thread safe.
+
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/sets/linkedhashset"
+set := linkedhashset.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+set.Add("Element1", "Element2")
+set.Remove("Element1")
+set.Clear()
+set.IsEmpty()
+```
+##### LinkedHashSet is iterable. To iterate over all the elements of the set,
+
+```go
+iterator := set.Iterator()
+for iterator.HasNext() {
+   entry := iterator.Next()
+   index := entry.GetKey()
+   element := entry.GetValue()
+}
+```
+##### Examples
+Refer [linkedhashset testcases](../blob/master/src/common/collections/sets/linkedhashset/linkedhashset_test.go) for it's usage and examples
