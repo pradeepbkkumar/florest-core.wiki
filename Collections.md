@@ -162,7 +162,7 @@ map.IsEmpty()
 map.First()
 map.Last()
 ```
-##### TreeMap is ordered and sorted. To iterate over all the entries of the map,
+##### TreeMap is ordered and sorted. Below code iterate over all entries in map `in-order`
 
 ```go
 iterator := map.Iterator()
