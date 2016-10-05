@@ -234,7 +234,7 @@ HashSet internally uses go's `map` <element, emptyStruct{}>
 import "github.com/jabong/florest-core/src/common/collections/sets/hashset"
 set := hashset.New()
 ```
-##### Then call the methods defined in `Map` interface. 
+##### Then call the methods defined in `Set` interface. 
 
 ```go
 set.Add("Element1", "Element2")
@@ -257,7 +257,7 @@ Note that insertion order is not affected if an element is re-inserted into the 
 import "github.com/jabong/florest-core/src/common/collections/sets/linkedhashset"
 set := linkedhashset.New()
 ```
-##### Then call the methods defined in `Map` interface. 
+##### Then call the methods defined in `Set` interface. 
 
 ```go
 set.Add("Element1", "Element2")
@@ -277,3 +277,55 @@ for iterator.HasNext() {
 ```
 ##### Examples
 Refer [linkedhashset testcases](../blob/master/src/common/collections/sets/linkedhashset/linkedhashset_test.go) for it's usage and examples
+
+#### TreeSet
+
+TreeSet is a NavigableSet implementation based on a TreeMap. The elements are ordered using their natural ordering, or by a Comparator provided at the treeset creation time. It's not thread safe.
+
+TreeSet implements SortedSet with the below methods
+
+```go
+type SortedSet interface {
+	// First returns the first(min) entry in the set
+	First() interface{}
+	// Last returns the last(max) element in the set
+	Last() interface{}
+	// extends Set, Iterable and Comparable interfaces
+	sets.Set
+	collections.Iterable
+	collections.Comparable
+}
+```
+##### To create a new instance
+
+```go
+import (
+   "github.com/jabong/florest-core/src/common/collections/sets/sortedset/treeset"
+   "github.com/jabong/florest-core/src/common/collections/utils"
+)
+// Let's say, the elements inserted into this set is `String`, then we should use `StringComparator`
+// Please refer `Comparator` section for more details.
+set := treeset.New(utils.GetStringComparator())
+```
+##### Then call the methods defined in `Set` interface. 
+
+```go
+set.Add("Element1", "Element2")
+set.Remove("Element1")
+set.Clear()
+set.IsEmpty()
+set.First()
+set.Last()
+```
+##### TreeSet is ordered and sorted. Below code iterates over all entries in set `in-order`
+
+```go
+iterator := set.Iterator()
+for iterator.HasNext() {
+   entry := iterator.Next()
+   index := entry.GetKey()
+   element := entry.GetValue()
+}
+```
+##### Examples
+Refer [treeset testcases](../blob/master/src/common/collections/maps/sortedset/treeset/treeset_test.go) for it's usage and examples
