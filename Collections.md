@@ -177,7 +177,7 @@ Refer [treemap testcases](../blob/master/src/common/collections/maps/sortedmap/t
 
 #### ConcurrentHashMap
 
-ConcurrentHashMap implements a structure that can map keys to values, supporting concurrent access to all keys. Elements are unordered in the map and it's is thread safe.
+ConcurrentHashMap implements a structure that can map keys to values, supporting concurrent access to all keys. It holds the elements in go's native map and uses RWMutex to guard concurrent access to them. Elements are not ordered and not sorted.
 
 ConcurrentHashMap implements ConcurrentMap interface with the below methods
 
