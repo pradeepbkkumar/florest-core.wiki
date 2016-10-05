@@ -421,3 +421,30 @@ type Iterator interface {
 	Reset()
 }
 ```
+### Stack
+Stack package provides the implementation of [stack data structure](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+
+It implements [collection](#collection) interface and has the following methods
+
+```go
+Push(v interface{})
+Pop() (v interface{})
+Clone() (r *Stack)
+```
+#### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/stack"
+stck := &stack.Stack{}
+```
+#### Then call the methods defined in `Stack` interface. 
+
+```go
+stck.Push("SomeKey")
+stck.Pop()
+stck.Clone()
+stck.Clear()
+stck.IsEmpty()
+```
+##### Examples
+Refer [stack testcases](../blob/master/src/common/collections/stack/stack_test.go) for it's usage and examples
