@@ -352,7 +352,7 @@ User-defined comparators can be built using the built-in type comparators. For E
 
 ```go
 type item struct {
-  Name string
+    Name string
 }
 ```
 
@@ -360,11 +360,11 @@ Now, to create a treeset of items sorted using item name, we need to create a It
 
 ```go
 type ItemNameComparator struct {
-func (comparator *ItemNameComparator) Compare(a, b interface{}) int {
-aItem := a.(Item)
-bItem := b.(Item)
-return utils.GetStringComparator().Compare(aItem.Name, bItem.Name)
-}
+    func (comparator *ItemNameComparator) Compare(a, b interface{}) int {
+        aItem := a.(Item)
+        bItem := b.(Item)
+        return utils.GetStringComparator().Compare(aItem.Name, bItem.Name)
+    } 
 }
 ```
 
