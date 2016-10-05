@@ -53,3 +53,20 @@ type Map interface {
 
 Hashmap implements a structure that can map keys to values. Internally uses go's map. Elements are unordered and the structure is not thread safe. Refer https://en.wikipedia.org/wiki/Hash_table
 
+##### To create a new instance
+
+```go
+import "github.com/jabong/florest-core/src/common/collections/maps/hashmap"
+
+map := hashmap.New()
+```
+##### Then call the methods defined in `Map` interface. 
+
+```go
+map.Put("SomeKey", "SomeValue")
+
+map.Get("SomeKey")
+```
+
+
+
