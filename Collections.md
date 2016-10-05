@@ -2,7 +2,15 @@ Collections Package in Florest provides the implementation of the most commonly 
 
 Collections are either ordered or unordered. All ordered collections provide stateful iterators, they are iterable.  Similarly, collections are either sorted or unsorted. All sorted collections are comparable. A valid comparator must be provided to sorted collections, when initializing. Iterators and comparators are described in detail below. 
 
-All Collections implements the **Collection** interface with the below methods
+All Collections implements the `Collection` interface with the below methods
+
+type Collection interface {
+    IsEmpty() bool
+    Size() int
+    Clear()
+    Values() []interface{}
+    Contains(keys ...interface{}) bool
+}
 
 Collection                | 	Ordered | 	Sorted | 	Thread Safe | 	Implementation
 ------------------------- | ------- | ------ | ----------- | ---------------------------------------------------
